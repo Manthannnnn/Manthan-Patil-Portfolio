@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Manthan Patil — student, aspiring entrepreneur and creator research enthusiast.">
+  <title>Manthan Patil | Portfolio</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #647087;
+      --accent: #2457d6;
+      --accent-soft: #eaf0ff;
+      --surface: #ffffff;
+      --background: #f4f6fb;
+      --line: #e4e8f0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--background);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1080px; margin: auto; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .brand { font-weight: 800; letter-spacing: .02em; }
+    .navlinks { display: flex; gap: 20px; flex-wrap: wrap; }
+    .navlinks a { text-decoration: none; color: var(--muted); font-size: .93rem; }
+    .navlinks a:hover { color: var(--accent); }
+    .wrap { max-width: 1080px; margin: auto; padding: 34px 24px 72px; }
+    .hero {
+      background: linear-gradient(135deg, #172b57, #2457d6 70%, #4779ed);
+      color: white; border-radius: 26px; padding: clamp(32px, 7vw, 76px);
+      display: grid; grid-template-columns: 1.5fr .8fr; gap: 30px; align-items: center;
+      box-shadow: 0 20px 50px rgba(28, 57, 125, .18);
+    }
+    .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 700; opacity: .8; }
+    h1 { font-size: clamp(2.5rem, 7vw, 4.8rem); line-height: 1.04; margin: 14px 0; letter-spacing: -.045em; }
+    .hero p { max-width: 610px; color: rgba(255,255,255,.88); font-size: 1.08rem; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+    .btn-light { background: white; color: #1d3e91; }
+    .btn-outline { border: 1px solid rgba(255,255,255,.55); color: white; }
+    .monogram {
+      width: min(230px, 100%); aspect-ratio: 1; border-radius: 50%;
+      display: grid; place-items: center; justify-self: center;
+      border: 1px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.1); color: white;
+      font-size: clamp(4rem, 9vw, 6.5rem); font-weight: 800; letter-spacing: -.08em;
+    }
+    section { margin-top: 58px; }
+    .section-head { margin-bottom: 22px; }
+    .section-head span { color: var(--accent); text-transform: uppercase; font-size: .75rem; font-weight: 800; letter-spacing: .14em; }
+    h2 { margin: 4px 0 0; font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -.03em; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 26px; box-shadow: 0 8px 26px rgba(25, 42, 75, .045);
+    }
+    .about { font-size: 1.06rem; color: #3d485d; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .skill-group h3, .experience h3 { margin: 0 0 12px; font-size: 1.08rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag { background: var(--accent-soft); color: #244aa9; padding: 7px 12px; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+    .experience .role { color: var(--accent); font-weight: 750; margin-bottom: 8px; }
+    ul { padding-left: 20px; margin-bottom: 0; color: #465268; }
+    li { margin: 7px 0; }
+    .education-item { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .education-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .education-item:first-child { padding-top: 0; }
+    .education-item strong { display: block; }
+    .education-item span { color: var(--muted); }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .contact-card { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .contact-card small { display: block; color: var(--muted); margin-bottom: 4px; }
+    .contact-card a { text-decoration: none; font-weight: 700; overflow-wrap: anywhere; }
+    footer { text-align: center; color: var(--muted); padding: 32px 16px 10px; font-size: .9rem; }
+    @media (max-width: 720px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .navlinks { gap: 12px; }
+      .hero { grid-template-columns: 1fr; }
+      .monogram { grid-row: 1; width: 128px; font-size: 3.5rem; }
+      .grid, .contact-grid { grid-template-columns: 1fr; }
+      .wrap { padding-inline: 16px; }
+      .education-item { flex-direction: column; gap: 2px; }
+    }
+    @media print {
+      .topbar, .hero-actions { display: none; }
+      body { background: white; }
+      .wrap { padding: 0; }
+      .hero { box-shadow: none; border-radius: 0; print-color-adjust: exact; }
+      .card, .contact-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand">MANTHAN PATIL</div>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+        <a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="intro-title">
+      <div>
+        <div class="eyebrow">Personal Portfolio</div>
+        <h1 id="intro-title">Manthan<br>Patil</h1>
+        <p><strong>Student · Aspiring Entrepreneur · Creator Research Enthusiast</strong></p>
+        <p>Interested in digital marketing, influencer marketing, creator research, technology and building useful solutions.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#contact">Get in touch</a>
+          <a class="btn btn-outline" href="#experience">View experience</a>
+        </div>
+      </div>
+      <div class="monogram" aria-label="MP monogram">MP</div>
+    </section>
+
+    <section id="about">
+      <div class="section-head"><span>Introduction</span><h2>About Me</h2></div>
+      <div class="card about">
+        I am a motivated and adaptable student with an interest in digital marketing, influencer marketing, creator research, technology, and entrepreneurship. I enjoy researching, solving problems, communicating ideas, and exploring new opportunities. I am eager to gain practical experience, learn from professionals, and contribute to meaningful projects. My long-term goal is to build innovative solutions that create value for businesses and society.
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head"><span>What I bring</span><h2>Skills</h2></div>
+      <div class="grid">
+        <div class="card skill-group">
+          <h3>Personal Skills</h3>
+          <div class="tags">
+            <span class="tag">Communication</span><span class="tag">Problem-solving</span>
+            <span class="tag">Teamwork</span><span class="tag">Time management</span>
+            <span class="tag">Creativity</span><span class="tag">Adaptability</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3>Research & Digital</h3>
+          <div class="tags">
+            <span class="tag">Instagram research</span><span class="tag">YouTube research</span>
+            <span class="tag">Creator research</span><span class="tag">Creator analysis</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3>Productivity Tools</h3>
+          <div class="tags">
+            <span class="tag">MS Excel — Intermediate</span><span class="tag">MS Word</span>
+            <span class="tag">MS PowerPoint</span><span class="tag">Google Docs</span>
+            <span class="tag">Google Sheets</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3>Technical</h3>
+          <div class="tags"><span class="tag">Python — Beginner</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-head"><span>Practical exposure</span><h2>Experience</h2></div>
+      <article class="card experience">
+        <div class="role">Independent Research</div>
+        <h3>Creator Research</h3>
+        <ul>
+          <li>Researched and analysed approximately 6–10 content creators across Instagram and YouTube.</li>
+          <li>Explored creator profiles, content styles, and online presence.</li>
+          <li>Practised identifying potential creators through social media research.</li>
+          <li>Developed an understanding of creator discovery and analysis.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="education">
+      <div class="section-head"><span>Academic background</span><h2>Education</h2></div>
+      <div class="card">
+        <div class="education-item"><div><strong>Undergraduate Studies</strong><span>Bachelor of Technology (B.Tech) — First Year</span></div></div>
+        <div class="education-item"><div><strong>Class 12</strong><span>68.83%</span></div></div>
+        <div class="education-item"><div><strong>Class 10</strong><span>93.4%</span></div></div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="section-head"><span>Curiosity & direction</span><h2>Areas of Interest</h2></div>
+      <div class="card">
+        <div class="tags">
+          <span class="tag">Digital Marketing</span><span class="tag">Influencer Marketing</span>
+          <span class="tag">Creator Management</span><span class="tag">Entrepreneurship</span>
+          <span class="tag">Business Development</span><span class="tag">Artificial Intelligence</span>
+          <span class="tag">Robotics & Technology</span><span class="tag">Research</span>
+          <span class="tag">Problem-solving</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="objective">
+      <div class="section-head"><span>Looking ahead</span><h2>Career Objective</h2></div>
+      <div class="card about">
+        To gain practical experience and develop my skills in digital marketing, influencer marketing, creator management, and business development. I aim to learn continuously, contribute to real-world projects, and eventually build a business that creates meaningful value.
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-head"><span>Let's connect</span><h2>Contact</h2></div>
+      <div class="contact-grid">
+        <div class="contact-card"><small>Phone</small><a href="tel:+919185001348">+91 9185001348</a></div>
+        <div class="contact-card"><small>Email</small><a href="mailto:manthan071817@gmail.com">manthan071817@gmail.com</a></div>
+        <div class="contact-card"><small>Location</small><strong>Pune, Maharashtra, India</strong></div>
+      </div>
+    </section>
+
+    <footer>© <span id="year">2026</span> Manthan Patil · Personal Portfolio</footer>
+  </main>
+</body>
+</html>
